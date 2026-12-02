@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · SimpleTests</title>
+<meta name="description" content="Configure a suite, filter and group tests, use mocks and benchmarks, and choose the output format.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>SimpleTests<small>Testing framework for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html" class="cur">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-assertions.html">Assertion reference</a>
+</nav>
+<main>
+<article>
+<h1>Guide</h1><p class="lead">Configure a suite, filter and group tests, use mocks and benchmarks, and choose the output format.</p>
+<h2 id="suite-configuration">Suite Configuration<a class="anchor" href="#suite-configuration">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite = <span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"My Suite"</span>)
+
+<span class="c"># Hooks</span>
+suite.<span class="f">beforeAll</span>(<span class="s">"globalSetup"</span>)
+suite.<span class="f">afterAll</span>(<span class="s">"globalTeardown"</span>)
+suite.<span class="f">beforeEach</span>(<span class="s">"testSetup"</span>)
+suite.<span class="f">afterEach</span>(<span class="s">"testTeardown"</span>)
+
+<span class="c"># Settings</span>
+suite.<span class="f">setVerbose</span>(<span class="k">true</span>)
+suite.<span class="f">setOutputFormat</span>(<span class="s">"text"</span>)   <span class="c"># "text", "json", or "tap"</span>
+suite.<span class="f">skipAllTests</span>(<span class="s">"Reason"</span>)    <span class="c"># Report every test as skipped</span></code></pre></div>
+<h2 id="tags-filtering">Tags &amp; Filtering<a class="anchor" href="#tags-filtering">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite.<span class="f">addTestWithTags</span>(<span class="s">"API test"</span>, <span class="s">"testAPI"</span>, [:api, :network])
+suite.<span class="f">setFilterTags</span>([:api])   <span class="c"># Only run :api tests</span>
+suite.<span class="f">run</span>()</code></pre></div>
+<h2 id="parameterized-tests">Parameterized Tests<a class="anchor" href="#parameterized-tests">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Statements</span>
+suite.<span class="f">addParameterizedTest</span>(<span class="s">"Multiply"</span>, <span class="s">"testMultiply"</span>, [
+	[<span class="n">2</span>, <span class="n">3</span>, <span class="n">6</span>], [<span class="n">0</span>, <span class="n">100</span>, <span class="n">0</span>], [-<span class="n">1</span>, <span class="n">5</span>, -<span class="n">5</span>]
+])
+suite.<span class="f">run</span>()
+
+<span class="c"># Functions</span>
+<span class="k">func</span> <span class="f">testMultiply</span> aParams
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertEqual</span>(aParams[<span class="n">1</span>] * aParams[<span class="n">2</span>], aParams[<span class="n">3</span>])</code></pre></div>
+<h2 id="skipped-expected-failures">Skipped &amp; Expected Failures<a class="anchor" href="#skipped-expected-failures">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite.<span class="f">addSkippedTest</span>(<span class="s">"SSL Tests"</span>, <span class="s">"OpenSSL not installed"</span>)
+suite.<span class="f">addExpectedFailure</span>(<span class="s">"Issue #99"</span>, <span class="s">"testBroken"</span>, <span class="s">"Known regression"</span>)</code></pre></div>
+<h2 id="test-groups">Test Groups<a class="anchor" href="#test-groups">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aGroup = []
+add(aGroup, [:name = <span class="s">"Insert"</span>, :<span class="k">func</span> = <span class="s">"testInsert"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>,
+	:xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+suite.<span class="f">addGroup</span>(<span class="s">"Database Tests"</span>, aGroup)</code></pre></div>
+<h2 id="mock-objects">Mock Objects<a class="anchor" href="#mock-objects">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>mock = <span class="k">new</span> <span class="t">Mock</span>(<span class="s">"PaymentGateway"</span>)
+mock.<span class="f">setReturn</span>(<span class="k">true</span>)
+mock.<span class="f">setReturn</span>(<span class="k">false</span>)
+
+result1 = mock.<span class="f">invoke</span>()             <span class="c"># returns true</span>
+result2 = mock.<span class="f">invokeWithArgs</span>([<span class="s">"USD"</span>, <span class="n">99.99</span>])  <span class="c"># returns false</span>
+
+assert = <span class="k">new</span> <span class="t">Assert</span>
+assert.<span class="f">assertTrue</span>(mock.<span class="f">wasCalled</span>())
+assert.<span class="f">assertTrue</span>(mock.<span class="f">wasCalledTimes</span>(<span class="n">2</span>))
+
+? mock.cName                        <span class="c"># PaymentGateway</span>
+? mock.<span class="f">getCallCount</span>()               <span class="c"># 2</span>
+aCall = mock.<span class="f">getCall</span>(<span class="n">2</span>)             <span class="c"># [:callNum = 2, :args = ["USD", 99.99], :timestamp = ...]</span>
+aLast = mock.<span class="f">getLastCall</span>()          <span class="c"># Same as getCall(2) here</span>
+mock.<span class="f">resetMock</span>()                    <span class="c"># Clears calls and call count (keeps return values)</span></code></pre></div>
+<h2 id="benchmarking">Benchmarking<a class="anchor" href="#benchmarking">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>bench = <span class="k">new</span> <span class="t">Benchmark</span>
+bench.<span class="f">measure</span>(<span class="s">"Sort items"</span>, <span class="s">"testSort"</span>, <span class="n">1000</span>)
+bench.<span class="f">compare</span>(<span class="s">"Approach A"</span>, <span class="s">"funcA"</span>, <span class="s">"Approach B"</span>, <span class="s">"funcB"</span>, <span class="n">5000</span>)</code></pre></div>
+<h2 id="output-formats">Output Formats<a class="anchor" href="#output-formats">#</a></h2>
+<p><strong>Text</strong> (default): Colored terminal output with symbols and summary.</p>
+<p><strong>JSON</strong>: <code>suite.setOutputFormat("json")</code> — Structured test results.</p>
+<p><strong>TAP</strong>: <code>suite.setOutputFormat("tap")</code> — Test Anything Protocol for CI/CD.</p>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

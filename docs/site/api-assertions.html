@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assertion reference · SimpleTests</title>
+<meta name="description" content="The assertions of the Assert class, by kind.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>SimpleTests<small>Testing framework for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-assertions.html" class="cur">Assertion reference</a>
+</nav>
+<main>
+<article>
+<h1>Assertion reference</h1><p class="lead">The assertions of the Assert class, by kind.</p>
+<h2 id="equality">Equality<a class="anchor" href="#equality">#</a></h2>
+<ul><li><code>assertEqual(actual, expected)</code> — Values are equal</li><li><code>assertNotEqual(actual, notExpected)</code> — Values differ</li><li><code>assertStrictEqual(actual, expected)</code> — Equal value AND type</li></ul>
+<h2 id="boolean">Boolean<a class="anchor" href="#boolean">#</a></h2>
+<ul><li><code>assertTrue(value)</code> — Value is truthy</li><li><code>assertFalse(value)</code> — Value is falsy</li></ul>
+<h2 id="null-type">Null &amp; Type<a class="anchor" href="#null-type">#</a></h2>
+<ul><li><code>assertNull(value)</code> — Value is NULL</li><li><code>assertNotNull(value)</code> — Value is not NULL</li><li><code>assertType(value, typeName)</code> — Type matches (e.g., "STRING")</li><li><code>assertIsString(value)</code>, <code>assertIsNumber(value)</code>, <code>assertIsList(value)</code></li></ul>
+<h2 id="numeric">Numeric<a class="anchor" href="#numeric">#</a></h2>
+<ul><li><code>assertGreaterThan(a, b)</code>, <code>assertGreaterOrEqual(a, b)</code></li><li><code>assertLessThan(a, b)</code>, <code>assertLessOrEqual(a, b)</code></li><li><code>assertBetween(val, min, max)</code> — min &lt;= val &lt;= max</li><li><code>assertApproxEqual(a, b, tolerance)</code> — |a - b| &lt;= tolerance</li></ul>
+<h2 id="string">String<a class="anchor" href="#string">#</a></h2>
+<ul><li><code>assertContains(str, substr)</code>, <code>assertNotContains(str, substr)</code></li><li><code>assertStartsWith(str, prefix)</code>, <code>assertEndsWith(str, suffix)</code></li><li><code>assertStringLength(str, n)</code>, <code>assertMatch(str, pattern)</code></li><li><code>assertEmpty(value)</code>, <code>assertNotEmpty(value)</code></li></ul>
+<h2 id="list">List<a class="anchor" href="#list">#</a></h2>
+<ul><li><code>assertListEqual(a, b)</code> — Same elements in order</li><li><code>assertListContains(list, val)</code>, <code>assertListNotContains(list, val)</code></li><li><code>assertListLength(list, n)</code>, <code>assertListSorted(list)</code></li></ul>
+<h2 id="exceptions">Exceptions<a class="anchor" href="#exceptions">#</a></h2>
+<ul><li><code>assertRaises(funcName)</code> — Function raises an exception</li><li><code>assertRaisesContaining(func, msg)</code> — Exception contains text</li><li><code>assertNoError(funcName)</code> — No exception thrown</li></ul>
+<h2 id="custom">Custom<a class="anchor" href="#custom">#</a></h2>
+<ul><li><code>fail(message)</code> — Unconditional failure</li><li><code>assertWithMessage(condition, msg)</code> — Assert with custom message</li></ul>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><span></span></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

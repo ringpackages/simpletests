@@ -1,0 +1,439 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SimpleTests documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>SimpleTests</h1><p>Testing framework for Ring</p><small>A testing framework for the Ring programming language: test suites, hooks, 25+ assertions, parameterized tests, mocks, benchmarks and text, JSON and TAP reports</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-guide">Guide</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>API reference</h2><ol><li><a href="#p-api-assertions">Assertion reference</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>SimpleTests is a testing framework prototype for the Ring programming language. Write test functions, add them to a suite, and run the suite to get a colored report, or a JSON or TAP report for CI/CD.</p>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li><strong>25+ Assertions</strong> — Equality, boolean, numeric, string, list, type, exception, custom</li><li><strong>Test Suites</strong> — Named suites with grouping support</li><li><strong>Hooks</strong> — <code>beforeAll</code>, <code>afterAll</code>, <code>beforeEach</code>, <code>afterEach</code> lifecycle hooks</li><li><strong>Parameterized Tests</strong> — Data-driven tests with automatic labeling</li><li><strong>Tags &amp; Filtering</strong> — Tag tests and run only matching subsets</li><li><strong>Skip &amp; Expected Failure</strong> — Mark tests as skipped or expected-to-fail (xfail)</li><li><strong>Mock Objects</strong> — Configurable return values, call tracking, and spying</li><li><strong>Benchmarking</strong> — Measure performance, compare approaches, ops/sec reporting</li><li><strong>Rich Output</strong> — Colored terminal output with pass/fail symbols</li><li><strong>Multiple Formats</strong> — Text (default), JSON, and TAP (Test Anything Protocol) reports</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install and the first suite.</li><li><a href="#p-guide">Guide</a>: suite configuration, tags, parameterized tests, skipped tests, groups, mocks, benchmarks and output formats.</li><li><a href="#p-samples">Samples</a>: the 2 programs of the package.</li><li><a href="#p-api-assertions">Assertion reference</a>: every assertion.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>The project uses the MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package and write the first test suite.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install simpletests from ringpackages</code></pre></div>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"simpletests.ring"</span>
+
+<span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"My Suite"</span>) {
+	addTest(<span class="s">"Math works"</span>, <span class="s">"testMath"</span>)
+	run()
+}
+
+<span class="k">func</span> <span class="f">testMath</span>
+
+	<span class="k">new</span> <span class="t">Assert</span> {
+		assertEqual(<span class="n">2</span> + <span class="n">2</span>, <span class="n">4</span>)
+		assertTrue(<span class="n">10</span> &gt; <span class="n">5</span>)
+		assertContains(<span class="s">"Hello Ring"</span>, <span class="s">"Ring"</span>)
+	}</code></pre></div>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-guide"><small>Next</small>Guide</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-guide"><article>
+<h1>Guide</h1><p class="lead">Configure a suite, filter and group tests, use mocks and benchmarks, and choose the output format.</p>
+<h2 id="p-guide-suite-configuration">Suite Configuration<a class="anchor" href="#p-guide-suite-configuration">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite = <span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"My Suite"</span>)
+
+<span class="c"># Hooks</span>
+suite.<span class="f">beforeAll</span>(<span class="s">"globalSetup"</span>)
+suite.<span class="f">afterAll</span>(<span class="s">"globalTeardown"</span>)
+suite.<span class="f">beforeEach</span>(<span class="s">"testSetup"</span>)
+suite.<span class="f">afterEach</span>(<span class="s">"testTeardown"</span>)
+
+<span class="c"># Settings</span>
+suite.<span class="f">setVerbose</span>(<span class="k">true</span>)
+suite.<span class="f">setOutputFormat</span>(<span class="s">"text"</span>)   <span class="c"># "text", "json", or "tap"</span>
+suite.<span class="f">skipAllTests</span>(<span class="s">"Reason"</span>)    <span class="c"># Report every test as skipped</span></code></pre></div>
+<h2 id="p-guide-tags-filtering">Tags &amp; Filtering<a class="anchor" href="#p-guide-tags-filtering">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite.<span class="f">addTestWithTags</span>(<span class="s">"API test"</span>, <span class="s">"testAPI"</span>, [:api, :network])
+suite.<span class="f">setFilterTags</span>([:api])   <span class="c"># Only run :api tests</span>
+suite.<span class="f">run</span>()</code></pre></div>
+<h2 id="p-guide-parameterized-tests">Parameterized Tests<a class="anchor" href="#p-guide-parameterized-tests">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Statements</span>
+suite.<span class="f">addParameterizedTest</span>(<span class="s">"Multiply"</span>, <span class="s">"testMultiply"</span>, [
+	[<span class="n">2</span>, <span class="n">3</span>, <span class="n">6</span>], [<span class="n">0</span>, <span class="n">100</span>, <span class="n">0</span>], [-<span class="n">1</span>, <span class="n">5</span>, -<span class="n">5</span>]
+])
+suite.<span class="f">run</span>()
+
+<span class="c"># Functions</span>
+<span class="k">func</span> <span class="f">testMultiply</span> aParams
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertEqual</span>(aParams[<span class="n">1</span>] * aParams[<span class="n">2</span>], aParams[<span class="n">3</span>])</code></pre></div>
+<h2 id="p-guide-skipped-expected-failures">Skipped &amp; Expected Failures<a class="anchor" href="#p-guide-skipped-expected-failures">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>suite.<span class="f">addSkippedTest</span>(<span class="s">"SSL Tests"</span>, <span class="s">"OpenSSL not installed"</span>)
+suite.<span class="f">addExpectedFailure</span>(<span class="s">"Issue #99"</span>, <span class="s">"testBroken"</span>, <span class="s">"Known regression"</span>)</code></pre></div>
+<h2 id="p-guide-test-groups">Test Groups<a class="anchor" href="#p-guide-test-groups">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aGroup = []
+add(aGroup, [:name = <span class="s">"Insert"</span>, :<span class="k">func</span> = <span class="s">"testInsert"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>,
+	:xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+suite.<span class="f">addGroup</span>(<span class="s">"Database Tests"</span>, aGroup)</code></pre></div>
+<h2 id="p-guide-mock-objects">Mock Objects<a class="anchor" href="#p-guide-mock-objects">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>mock = <span class="k">new</span> <span class="t">Mock</span>(<span class="s">"PaymentGateway"</span>)
+mock.<span class="f">setReturn</span>(<span class="k">true</span>)
+mock.<span class="f">setReturn</span>(<span class="k">false</span>)
+
+result1 = mock.<span class="f">invoke</span>()             <span class="c"># returns true</span>
+result2 = mock.<span class="f">invokeWithArgs</span>([<span class="s">"USD"</span>, <span class="n">99.99</span>])  <span class="c"># returns false</span>
+
+assert = <span class="k">new</span> <span class="t">Assert</span>
+assert.<span class="f">assertTrue</span>(mock.<span class="f">wasCalled</span>())
+assert.<span class="f">assertTrue</span>(mock.<span class="f">wasCalledTimes</span>(<span class="n">2</span>))
+
+? mock.cName                        <span class="c"># PaymentGateway</span>
+? mock.<span class="f">getCallCount</span>()               <span class="c"># 2</span>
+aCall = mock.<span class="f">getCall</span>(<span class="n">2</span>)             <span class="c"># [:callNum = 2, :args = ["USD", 99.99], :timestamp = ...]</span>
+aLast = mock.<span class="f">getLastCall</span>()          <span class="c"># Same as getCall(2) here</span>
+mock.<span class="f">resetMock</span>()                    <span class="c"># Clears calls and call count (keeps return values)</span></code></pre></div>
+<h2 id="p-guide-benchmarking">Benchmarking<a class="anchor" href="#p-guide-benchmarking">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>bench = <span class="k">new</span> <span class="t">Benchmark</span>
+bench.<span class="f">measure</span>(<span class="s">"Sort items"</span>, <span class="s">"testSort"</span>, <span class="n">1000</span>)
+bench.<span class="f">compare</span>(<span class="s">"Approach A"</span>, <span class="s">"funcA"</span>, <span class="s">"Approach B"</span>, <span class="s">"funcB"</span>, <span class="n">5000</span>)</code></pre></div>
+<h2 id="p-guide-output-formats">Output Formats<a class="anchor" href="#p-guide-output-formats">#</a></h2>
+<p><strong>Text</strong> (default): Colored terminal output with symbols and summary.</p>
+<p><strong>JSON</strong>: <code>suite.setOutputFormat("json")</code> — Structured test results.</p>
+<p><strong>TAP</strong>: <code>suite.setOutputFormat("tap")</code> — Test Anything Protocol for CI/CD.</p>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingSimpleTests</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-test1ring"><code>test1.ring</code></a></td><td>A first test suite with one test</td><td><a href="https://github.com/ringpackages/simpletests/blob/main/samples/UsingSimpleTests/test1.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-examplesring"><code>examples.ring</code></a></td><td>Demonstrates all the features of the framework</td><td><a href="https://github.com/ringpackages/simpletests/blob/main/samples/UsingSimpleTests/examples.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-test1ring">test1.ring<a class="anchor" href="#p-samples-test1ring">#</a></h3>
+<details open class="src"><summary>samples/UsingSimpleTests/test1.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSimpleTests/test1.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"simpletests.ring"</span>
+
+<span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"My Suite"</span>) {
+	addTest(<span class="s">"Math works"</span>, <span class="s">"testMath"</span>)
+	run()
+}
+
+<span class="k">func</span> <span class="f">testMath</span>
+
+	<span class="k">new</span> <span class="t">Assert</span> {
+		assertEqual(<span class="n">2</span> + <span class="n">2</span>, <span class="n">4</span>)
+		assertTrue(<span class="n">10</span> &gt; <span class="n">5</span>)
+		assertContains(<span class="s">"Hello Ring"</span>, <span class="s">"Ring"</span>)
+	}</code></pre></div></details>
+<h3 id="p-samples-examplesring">examples.ring<a class="anchor" href="#p-samples-examplesring">#</a></h3>
+<details open class="src"><summary>samples/UsingSimpleTests/examples.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingSimpleTests/examples.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	Demonstrates all features of the SimpleTests framework.
+*/</span>
+
+<span class="k">load</span> <span class="s">"simpletests.ring"</span>
+
+<span class="c"># --- Build the Test Suite ---</span>
+
+suite = <span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"SimpleTests Demo Suite"</span>)
+
+suite.<span class="f">beforeAll</span>(<span class="s">"mySuiteSetup"</span>)
+suite.<span class="f">afterAll</span>(<span class="s">"mySuiteTeardown"</span>)
+suite.<span class="f">beforeEach</span>(<span class="s">"mySetup"</span>)
+suite.<span class="f">afterEach</span>(<span class="s">"myTeardown"</span>)
+
+<span class="c"># Individual tests</span>
+suite.<span class="f">addTest</span>(<span class="s">"Basic Equality"</span>,        <span class="s">"testBasicEquality"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Strict Equality"</span>,       <span class="s">"testStrictEquality"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Boolean Assertions"</span>,    <span class="s">"testBooleans"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Null Checks"</span>,           <span class="s">"testNullChecks"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Type Checks"</span>,           <span class="s">"testTypeChecks"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Numeric Comparisons"</span>,   <span class="s">"testNumericComparisons"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"String Assertions"</span>,     <span class="s">"testStringAssertions"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"List Assertions"</span>,       <span class="s">"testListAssertions"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Exception Handling"</span>,    <span class="s">"testExceptionHandling"</span>)
+suite.<span class="f">addTest</span>(<span class="s">"Custom Messages"</span>,       <span class="s">"testCustomMessages"</span>)
+
+<span class="c"># Tagged test</span>
+suite.<span class="f">addTestWithTags</span>(<span class="s">"Tagged Test - Strings"</span>, <span class="s">"testStringAssertions"</span>, [:strings, :core])
+
+<span class="c"># Skipped test</span>
+suite.<span class="f">addSkippedTest</span>(<span class="s">"Database Integration"</span>, <span class="s">"Database not available in test environment"</span>)
+
+<span class="c"># Expected failure</span>
+suite.<span class="f">addExpectedFailure</span>(<span class="s">"Known Bug #42"</span>, <span class="s">"testIntentionalFail"</span>, <span class="s">"Tracked in issue #42"</span>)
+
+<span class="c"># Parameterized tests (data-driven)</span>
+suite.<span class="f">addParameterizedTest</span>(<span class="s">"Addition"</span>, <span class="s">"testAddition"</span>, [
+	[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>],
+	[<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>],
+	[<span class="n">10</span>, -<span class="n">5</span>, <span class="n">5</span>],
+	[<span class="n">100</span>, <span class="n">200</span>, <span class="n">300</span>]
+])
+
+<span class="c"># Grouped tests</span>
+aGroupMath = []
+add(aGroupMath, [:name = <span class="s">"Numeric Comparisons (group)"</span>, :<span class="k">func</span> = <span class="s">"testNumericComparisons"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>, :xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+add(aGroupMath, [:name = <span class="s">"Approximate Equality"</span>, :<span class="k">func</span> = <span class="s">"testNumericComparisons"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>, :xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+suite.<span class="f">addGroup</span>(<span class="s">"Math Operations"</span>, aGroupMath)
+
+aGroupStr = []
+add(aGroupStr, [:name = <span class="s">"String Basics"</span>, :<span class="k">func</span> = <span class="s">"testStringAssertions"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>, :xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+add(aGroupStr, [:name = <span class="s">"String Edge Cases"</span>, :<span class="k">func</span> = <span class="s">"testStringAssertions"</span>,
+	:tags = [], :skip = <span class="k">false</span>, :skipMsg = <span class="s">""</span>, :xfail = <span class="k">false</span>, :timeout = <span class="n">0</span>, :params = []])
+suite.<span class="f">addGroup</span>(<span class="s">"String Operations"</span>, aGroupStr)
+
+<span class="c"># --- Run the Suite ---</span>
+
+suite.<span class="f">run</span>()
+
+<span class="c"># --- Benchmark Demo ---</span>
+
+? nl + C_BOLD + C_MAGENTA + <span class="s">"  === Benchmark Demo ==="</span> + C_RESET + nl
+
+bench = <span class="k">new</span> <span class="t">Benchmark</span>
+bench.<span class="f">measure</span>(<span class="s">"String Concatenation"</span>, <span class="s">"benchConcat"</span>, <span class="n">10000</span>)
+bench.<span class="f">measure</span>(<span class="s">"List Append"</span>,          <span class="s">"benchListAppend"</span>, <span class="n">10000</span>)
+
+? <span class="s">""</span>
+
+bench.<span class="f">compare</span>(
+	<span class="s">"String +"</span>,    <span class="s">"benchConcat"</span>,
+	<span class="s">"List Append"</span>, <span class="s">"benchListAppend"</span>,
+	<span class="n">5000</span>
+)
+
+<span class="c"># --- Mock Demo ---</span>
+
+? nl + C_BOLD + C_MAGENTA + <span class="s">"  === Mock Object Demo ==="</span> + C_RESET + nl
+
+mockDb = <span class="k">new</span> <span class="t">Mock</span>(<span class="s">"DatabaseService"</span>)
+mockDb.<span class="f">setReturn</span>(<span class="k">true</span>)
+mockDb.<span class="f">setReturn</span>(<span class="k">false</span>)
+
+oAssert = <span class="k">new</span> <span class="t">Assert</span>
+
+result1 = mockDb.<span class="f">invoke</span>()
+result2 = mockDb.<span class="f">invoke</span>()
+
+oAssert.<span class="f">assertTrue</span>(mockDb.<span class="f">wasCalled</span>())
+oAssert.<span class="f">assertTrue</span>(mockDb.<span class="f">wasCalledTimes</span>(<span class="n">2</span>))
+oAssert.<span class="f">assertEqual</span>(result1, <span class="k">true</span>)
+oAssert.<span class="f">assertEqual</span>(result2, <span class="k">false</span>)
+
+? C_GREEN + <span class="s">"  + Mock assertions passed"</span> + C_RESET
+? C_DIM + <span class="s">"    Mock '"</span> + mockDb.cName + <span class="s">"' was called "</span> + mockDb.<span class="f">getCallCount</span>() + <span class="s">" times"</span> + C_RESET + nl
+
+<span class="c"># --- Test Functions ---</span>
+
+<span class="k">func</span> <span class="f">testBasicEquality</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertEqual</span>(<span class="n">1</span> + <span class="n">1</span>, <span class="n">2</span>)
+	assert.<span class="f">assertEqual</span>(<span class="s">"hello"</span>, <span class="s">"hello"</span>)
+	assert.<span class="f">assertNotEqual</span>(<span class="n">1</span>, <span class="n">2</span>)
+	assert.<span class="f">assertNotEqual</span>(<span class="s">"foo"</span>, <span class="s">"bar"</span>)
+
+<span class="k">func</span> <span class="f">testStrictEquality</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertStrictEqual</span>(<span class="n">42</span>, <span class="n">42</span>)
+	assert.<span class="f">assertStrictEqual</span>(<span class="s">"ring"</span>, <span class="s">"ring"</span>)
+
+<span class="k">func</span> <span class="f">testBooleans</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertTrue</span>(<span class="n">10</span> &gt; <span class="n">5</span>)
+	assert.<span class="f">assertFalse</span>(<span class="n">3</span> &gt; <span class="n">7</span>)
+	assert.<span class="f">assertTrue</span>(len(<span class="s">"hello"</span>) = <span class="n">5</span>)
+
+<span class="k">func</span> <span class="f">testNullChecks</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	x = <span class="s">"test"</span>
+	assert.<span class="f">assertNotNull</span>(x)
+	assert.<span class="f">assertNotNull</span>(<span class="n">42</span>)
+	assert.<span class="f">assertNotNull</span>(<span class="s">"text"</span>)
+
+<span class="k">func</span> <span class="f">testTypeChecks</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertIsString</span>(<span class="s">"hello"</span>)
+	assert.<span class="f">assertIsNumber</span>(<span class="n">3.14</span>)
+	assert.<span class="f">assertIsList</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])
+	assert.<span class="f">assertType</span>(<span class="s">"test"</span>, <span class="s">"STRING"</span>)
+
+<span class="k">func</span> <span class="f">testNumericComparisons</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertGreaterThan</span>(<span class="n">10</span>, <span class="n">5</span>)
+	assert.<span class="f">assertGreaterOrEqual</span>(<span class="n">5</span>, <span class="n">5</span>)
+	assert.<span class="f">assertLessThan</span>(<span class="n">3</span>, <span class="n">7</span>)
+	assert.<span class="f">assertLessOrEqual</span>(<span class="n">7</span>, <span class="n">7</span>)
+	assert.<span class="f">assertBetween</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="n">10</span>)
+	assert.<span class="f">assertApproxEqual</span>(<span class="n">3.14159</span>, <span class="n">3.14</span>, <span class="n">0.01</span>)
+
+<span class="k">func</span> <span class="f">testStringAssertions</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertContains</span>(<span class="s">"Ring Programming Language"</span>, <span class="s">"Ring"</span>)
+	assert.<span class="f">assertNotContains</span>(<span class="s">"Hello World"</span>, <span class="s">"Goodbye"</span>)
+	assert.<span class="f">assertStartsWith</span>(<span class="s">"RingTest"</span>, <span class="s">"Ring"</span>)
+	assert.<span class="f">assertEndsWith</span>(<span class="s">"ringtest.ring"</span>, <span class="s">".ring"</span>)
+	assert.<span class="f">assertStringLength</span>(<span class="s">"ABCDE"</span>, <span class="n">5</span>)
+	assert.<span class="f">assertEmpty</span>(<span class="s">""</span>)
+	assert.<span class="f">assertNotEmpty</span>(<span class="s">"content"</span>)
+
+<span class="k">func</span> <span class="f">testListAssertions</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertListEqual</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])
+	assert.<span class="f">assertListContains</span>([<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>], <span class="n">20</span>)
+	assert.<span class="f">assertListNotContains</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], <span class="n">4</span>)
+	assert.<span class="f">assertListLength</span>([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>], <span class="n">3</span>)
+	assert.<span class="f">assertListSorted</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>])
+
+<span class="k">func</span> <span class="f">testExceptionHandling</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertRaises</span>(<span class="s">"funcThatThrows"</span>)
+	assert.<span class="f">assertRaisesContaining</span>(<span class="s">"funcThatThrows"</span>, <span class="s">"intentional"</span>)
+	assert.<span class="f">assertNoError</span>(<span class="s">"funcThatSucceeds"</span>)
+
+<span class="k">func</span> <span class="f">testCustomMessages</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	nAge = <span class="n">25</span>
+	assert.<span class="f">assertWithMessage</span>(nAge &gt;= <span class="n">18</span>,
+		<span class="s">"Age should be at least 18, got: "</span> + nAge)
+
+<span class="k">func</span> <span class="f">testIntentionalFail</span>
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	assert.<span class="f">assertEqual</span>(<span class="n">1</span>, <span class="n">2</span>)
+
+<span class="k">func</span> <span class="f">testAddition</span> aParams
+	assert = <span class="k">new</span> <span class="t">Assert</span>
+	nA = aParams[<span class="n">1</span>]
+	nB = aParams[<span class="n">2</span>]
+	nExpected = aParams[<span class="n">3</span>]
+	assert.<span class="f">assertEqual</span>(nA + nB, nExpected)
+
+<span class="k">func</span> <span class="f">funcThatThrows</span>
+	raise(<span class="s">"intentional error for testing"</span>)
+
+<span class="k">func</span> <span class="f">funcThatSucceeds</span>
+	x = <span class="n">1</span> + <span class="n">1</span>
+
+<span class="c"># --- Hook Functions ---</span>
+
+<span class="k">func</span> <span class="f">mySetup</span>
+	<span class="c"># Called before each test</span>
+
+<span class="k">func</span> <span class="f">myTeardown</span>
+	<span class="c"># Called after each test</span>
+
+<span class="k">func</span> <span class="f">mySuiteSetup</span>
+	? C_DIM + <span class="s">"  [Suite initialized]"</span> + C_RESET
+
+<span class="k">func</span> <span class="f">mySuiteTeardown</span>
+	? C_DIM + <span class="s">"  [Suite complete]"</span> + C_RESET
+
+<span class="c"># --- Benchmark Functions ---</span>
+
+<span class="k">func</span> <span class="f">benchConcat</span>
+	s = <span class="s">""</span>
+	<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">10</span>
+		s += <span class="s">"x"</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">benchListAppend</span>
+	a = []
+	<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">10</span>
+		add(a, <span class="s">"x"</span>)
+	<span class="k">next</span></code></pre></div></details>
+<div class="pager"><a href="#p-guide"><small>Previous</small>Guide</a><a class="next" href="#p-api-assertions"><small>Next</small>Assertion reference</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-assertions"><article>
+<h1>Assertion reference</h1><p class="lead">The assertions of the Assert class, by kind.</p>
+<h2 id="p-api-assertions-equality">Equality<a class="anchor" href="#p-api-assertions-equality">#</a></h2>
+<ul><li><code>assertEqual(actual, expected)</code> — Values are equal</li><li><code>assertNotEqual(actual, notExpected)</code> — Values differ</li><li><code>assertStrictEqual(actual, expected)</code> — Equal value AND type</li></ul>
+<h2 id="p-api-assertions-boolean">Boolean<a class="anchor" href="#p-api-assertions-boolean">#</a></h2>
+<ul><li><code>assertTrue(value)</code> — Value is truthy</li><li><code>assertFalse(value)</code> — Value is falsy</li></ul>
+<h2 id="p-api-assertions-null-type">Null &amp; Type<a class="anchor" href="#p-api-assertions-null-type">#</a></h2>
+<ul><li><code>assertNull(value)</code> — Value is NULL</li><li><code>assertNotNull(value)</code> — Value is not NULL</li><li><code>assertType(value, typeName)</code> — Type matches (e.g., "STRING")</li><li><code>assertIsString(value)</code>, <code>assertIsNumber(value)</code>, <code>assertIsList(value)</code></li></ul>
+<h2 id="p-api-assertions-numeric">Numeric<a class="anchor" href="#p-api-assertions-numeric">#</a></h2>
+<ul><li><code>assertGreaterThan(a, b)</code>, <code>assertGreaterOrEqual(a, b)</code></li><li><code>assertLessThan(a, b)</code>, <code>assertLessOrEqual(a, b)</code></li><li><code>assertBetween(val, min, max)</code> — min &lt;= val &lt;= max</li><li><code>assertApproxEqual(a, b, tolerance)</code> — |a - b| &lt;= tolerance</li></ul>
+<h2 id="p-api-assertions-string">String<a class="anchor" href="#p-api-assertions-string">#</a></h2>
+<ul><li><code>assertContains(str, substr)</code>, <code>assertNotContains(str, substr)</code></li><li><code>assertStartsWith(str, prefix)</code>, <code>assertEndsWith(str, suffix)</code></li><li><code>assertStringLength(str, n)</code>, <code>assertMatch(str, pattern)</code></li><li><code>assertEmpty(value)</code>, <code>assertNotEmpty(value)</code></li></ul>
+<h2 id="p-api-assertions-list">List<a class="anchor" href="#p-api-assertions-list">#</a></h2>
+<ul><li><code>assertListEqual(a, b)</code> — Same elements in order</li><li><code>assertListContains(list, val)</code>, <code>assertListNotContains(list, val)</code></li><li><code>assertListLength(list, n)</code>, <code>assertListSorted(list)</code></li></ul>
+<h2 id="p-api-assertions-exceptions">Exceptions<a class="anchor" href="#p-api-assertions-exceptions">#</a></h2>
+<ul><li><code>assertRaises(funcName)</code> — Function raises an exception</li><li><code>assertRaisesContaining(func, msg)</code> — Exception contains text</li><li><code>assertNoError(funcName)</code> — No exception thrown</li></ul>
+<h2 id="p-api-assertions-custom">Custom<a class="anchor" href="#p-api-assertions-custom">#</a></h2>
+<ul><li><code>fail(message)</code> — Unconditional failure</li><li><code>assertWithMessage(condition, msg)</code> — Assert with custom message</li></ul>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><span></span></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

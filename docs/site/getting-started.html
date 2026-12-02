@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · SimpleTests</title>
+<meta name="description" content="Install the package and write the first test suite.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">T</span>SimpleTests<small>Testing framework for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-assertions.html">Assertion reference</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and write the first test suite.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install simpletests from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"simpletests.ring"</span>
+
+<span class="k">new</span> <span class="t">TestSuite</span>(<span class="s">"My Suite"</span>) {
+	addTest(<span class="s">"Math works"</span>, <span class="s">"testMath"</span>)
+	run()
+}
+
+<span class="k">func</span> <span class="f">testMath</span>
+
+	<span class="k">new</span> <span class="t">Assert</span> {
+		assertEqual(<span class="n">2</span> + <span class="n">2</span>, <span class="n">4</span>)
+		assertTrue(<span class="n">10</span> &gt; <span class="n">5</span>)
+		assertContains(<span class="s">"Hello Ring"</span>, <span class="s">"Ring"</span>)
+	}</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="guide.html"><small>Next</small>Guide</a></div>
+<footer class="site">SimpleTests - Testing framework for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
